@@ -1,0 +1,40 @@
+:root { color-scheme:light; font:14px/1.45 "Segoe UI","Helvetica Neue",Arial,sans-serif; color:#242923; background:#f7f8f5 }
+* { box-sizing:border-box }
+body,p { margin:0 }
+main { width:min(100%,1080px); margin:auto; padding:clamp(16px,4vw,48px) 24px }
+label { display:grid; gap:5px; font-size:13px; font-weight:500; color:#4d584f; min-width:0 }
+select,input,section { background:white; border:1px solid #d9e0d8; border-radius:8px }
+select,input { width:100%; min-width:0; color:#242923; font-family:inherit; font-size:14px; padding:0 10px; height:40px }
+select { font-weight:600 }
+.dates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0 }
+section { padding:18px 20px 14px; border-radius:12px }
+#status { font-size:13px; font-weight:500; color:#4d584f; font-variant-numeric:tabular-nums }
+#chart { position:relative; height:clamp(240px,calc(100dvh - 458px),560px); margin:10px 0 }
+canvas { display:block; width:100%; height:100%; cursor:crosshair; touch-action:pan-y }
+output { position:absolute; pointer-events:none; padding:5px 8px; border-radius:5px; background:#27392f; color:white; font-size:12px; white-space:nowrap }
+output:empty,[hidden] { display:none }
+footer { border-top:1px solid #e6eae4; padding-top:10px; margin-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; font-size:12px; color:#596258 }
+a { color:#245d43; text-underline-offset:3px }
+:focus-visible { outline:2px solid #347250; outline-offset:3px }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:540px) {
+  main { padding:16px 10px }
+  section { padding:12px 10px }
+  .dates { gap:8px; margin:12px 0 }
+  input { font-size:13px; padding:0 4px }
+  #status { font-size:13px }
+}
+
+
+.metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.metrics>div {display:grid;align-content:start;gap:3px;background:#fff;border:1px solid #d9e0d8;border-radius:12px;padding:12px 18px;font-size:13px;color:#4d584f}
+.metrics strong {font-size:20px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;color:#242923}
+.metrics small {font-size:12px;color:#596258}
+#change.up {color:#166441}
+#change.down {color:#a03930}
+@media(max-width:540px){
+  .metrics {gap:8px;margin-bottom:12px}
+  .metrics>div {padding:10px;font-size:12px;grid-template-rows:minmax(34px,auto) auto auto}
+  .metrics strong {font-size:17px}
+  .metrics small {font-size:11px}
+}

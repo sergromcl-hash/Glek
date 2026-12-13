@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glek · Цены активов</title>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="module" src="/app.js?v=4"></script>
+</head>
+<body>
+  <main>
+    <label>Актив<select id="asset" disabled></select></label>
+    <div class="dates">
+      <label>Дата начала<input id="from" type="date" disabled></label>
+      <label>Дата окончания<input id="to" type="date" disabled></label>
+    </div>
+    <div class="metrics" aria-live="polite" aria-atomic="true" hidden>
+      <div><span>Последнее значение</span><strong id="latest"></strong><small id="month"></small></div>
+      <div><span>Изменение за период</span><strong id="change"></strong><small id="interval"></small></div>
+    </div>
+    <section aria-label="График цен">
+      <p id="status" role="status">Загружаем данные…</p>
+      <div id="chart" hidden>
+        <canvas tabindex="0" role="slider" aria-label="Месяц и цена" aria-describedby="hint"></canvas>
+        <span id="hint" class="sr">Стрелки для выбора месяца, Home и End для первого и последнего значения.</span>
+        <output></output>
+      </div>
+      <footer hidden><span id="unit"></span><span><a id="source" target="_blank" rel="noopener"></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></footer>
+    </section>
+  </main>
+</body>
+</html>
